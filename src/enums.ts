@@ -4,8 +4,12 @@ export const Provider = {
 
 export const Network = {
   arbitrum: 'arbitrum',
+  base: 'base',
+  bsc: 'bsc',
   bitcoin: 'bitcoin',
   ethereum: 'ethereum',
+  monad: 'monad',
+  polygon: 'polygon',
   solana: 'solana',
   tron: 'tron',
 } as const
@@ -14,13 +18,39 @@ export const Asset = {
   // arbitrum
   'arbitrum.eth': 'arbitrum.eth',
   'arbitrum.usdc': 'arbitrum.usdc',
+  'arbitrum.usdt': 'arbitrum.usdt',
+  'arbitrum.weth': 'arbitrum.weth',
+  // base
+  'base.eth': 'base.eth',
+  'base.cbbtc': 'base.cbbtc',
+  'base.usdc': 'base.usdc',
+  'base.weth': 'base.weth',
+  // bsc
+  'bsc.bnb': 'bsc.bnb',
+  'bsc.usdc': 'bsc.usdc',
+  'bsc.usdt': 'bsc.usdt',
   // bitcoin
   'bitcoin.btc': 'bitcoin.btc',
   // ethereum
   'ethereum.eth': 'ethereum.eth',
+  'ethereum.cbbtc': 'ethereum.cbbtc',
+  'ethereum.dai': 'ethereum.dai',
   'ethereum.usdc': 'ethereum.usdc',
+  'ethereum.usdt': 'ethereum.usdt',
+  'ethereum.weth': 'ethereum.weth',
+  'ethereum.xaut': 'ethereum.xaut',
+  // monad
+  'monad.mon': 'monad.mon',
+  'monad.usdc': 'monad.usdc',
+  'monad.usdt': 'monad.usdt',
+  //polygon
+  'polygon.pol': 'polygon.pol',
+  'polygon.usdc': 'polygon.usdc',
+  'polygon.usdt': 'polygon.usdt',
+  'polygon.weth': 'polygon.weth',
   // solana
   'solana.sol': 'solana.sol',
+  'solana.usdc': 'solana.usdc',
   'solana.usdt': 'solana.usdt',
   // tron
   'tron.trx': 'tron.trx',
