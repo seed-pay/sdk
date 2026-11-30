@@ -32,11 +32,12 @@ export const Asset = {
   // bitcoin
   'bitcoin.btc': 'bitcoin.btc',
   // ethereum
-  'ethereum.eth': 'ethereum.eth',
   'ethereum.cbbtc': 'ethereum.cbbtc',
   'ethereum.dai': 'ethereum.dai',
+  'ethereum.eth': 'ethereum.eth',
   'ethereum.usdc': 'ethereum.usdc',
   'ethereum.usdt': 'ethereum.usdt',
+  'ethereum.wbtc': 'ethereum.wbtc',
   'ethereum.weth': 'ethereum.weth',
   'ethereum.xaut': 'ethereum.xaut',
   // monad

@@ -191,6 +191,13 @@ export const ASSET_META: Record<Asset, AssetMeta> = {
     decimals: 6,
     ref: '0xdAC17F958D2ee523a2206206994597C13D831ec7',
   },
+  'ethereum.wbtc': {
+    network: Network.ethereum,
+    name: 'Wrapped BTC',
+    symbol: 'WBTC',
+    decimals: 8,
+    ref: '0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599',
+  },
   'ethereum.weth': {
     network: Network.ethereum,
     name: 'Wrapped Ether',
