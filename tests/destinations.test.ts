@@ -2,9 +2,13 @@ import { describe, expect, test } from 'bun:test'
 import { isDestination, Network } from '../src'
 
 const validAddresses: Record<Network, string> = {
+  [Network.arbitrum]: '0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE',
+  [Network.base]: '0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE',
+  [Network.bsc]: '0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE',
   [Network.bitcoin]: 'bc1qar0srrr7xfkvy5l643lydnw9re59gtzzwf5mdq',
   [Network.ethereum]: '0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE',
-  [Network.arbitrum]: '0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE',
+  [Network.monad]: '0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE',
+  [Network.polygon]: '0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE',
   [Network.solana]: 'So11111111111111111111111111111111111111112',
   [Network.tron]: 'T9yD14Nj9j7xAB4dbGeiX9h8unkKHxuWwb',
 }

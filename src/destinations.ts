@@ -3,9 +3,13 @@ import { validateWalletAddress } from 'blockchain-wallet-validator'
 import { Network } from './enums'
 
 const map: Record<Network, string> = {
+  [Network.arbitrum]: 'evm',
+  [Network.base]: 'evm',
+  [Network.bsc]: 'evm',
   [Network.bitcoin]: 'btc',
   [Network.ethereum]: 'evm',
-  [Network.arbitrum]: 'evm',
+  [Network.monad]: 'evm',
+  [Network.polygon]: 'evm',
   [Network.solana]: 'sol',
   [Network.tron]: 'tron',
 } as const
