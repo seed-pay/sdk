@@ -7,7 +7,6 @@ import { isIntent } from './intents'
 
 import {
   Asset,
-  IntentType,
   Network,
   Provider,
   QuoteStatus,
@@ -87,8 +86,6 @@ const isValidAmount = (x: IntentObject): boolean => {
   const fraction = x.amount.split('.')[1]
   return !fraction || fraction.length <= meta.decimals
 }
-
-export const intentTypeSchema = v.enum(IntentType)
 
 export const transactionStatusSchema = v.enum(TransactionStatus)
 

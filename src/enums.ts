@@ -58,10 +58,6 @@ export const Asset = {
   'tron.usdt': 'tron.usdt',
 } as const satisfies { [K in `${Network}.${string}`]?: K }
 
-export const IntentType = {
-  exact_out: 'exact_out',
-} as const
-
 export const QuoteStatus = {
   waiting: 'waiting',
   partial: 'partial',
@@ -84,7 +80,6 @@ export const TransactionStatus = {
 export type Asset = (typeof Asset)[keyof typeof Asset]
 export type Provider = (typeof Provider)[keyof typeof Provider]
 export type Network = (typeof Network)[keyof typeof Network]
-export type IntentType = (typeof IntentType)[keyof typeof IntentType]
 export type QuoteStatus = (typeof QuoteStatus)[keyof typeof QuoteStatus]
 export type TransactionStatus =
   (typeof TransactionStatus)[keyof typeof TransactionStatus]

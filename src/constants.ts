@@ -1,6 +1,5 @@
 import {
   Asset,
-  IntentType,
   Network,
   Provider,
   QuoteStatus,
@@ -301,6 +300,5 @@ export const ASSET_META: Record<Asset, AssetMeta> = {
 export const PROVIDERS = Object.keys(Provider) as [Provider]
 export const NETWORKS = Object.keys(Network) as [Network]
 export const ASSETS = Object.keys(Asset) as [Asset]
-export const INTENT_TYPES = Object.keys(IntentType) as [IntentType]
 export const QUOTE_STATUSES = Object.keys(QuoteStatus) as [QuoteStatus]
 export const TX_STATUSES = Object.keys(TransactionStatus) as [TransactionStatus]
