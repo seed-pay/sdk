@@ -8,75 +8,89 @@ import {
 } from 'bun:test'
 import fetchMock from 'fetch-mock'
 
-import { createIntent, ErrorCode, QuoteStatus, Seedpay } from '../src'
+import { createRequest, ErrorCode, QuoteStatus, SeedpayAPI } from '../src'
 
 import type {
-  Asset,
-  AssetInfo,
-  CreateIntentParams,
-  Intent,
-  IntentInfo,
-  Quote,
+  AssetsResponse,
   QuoteParams,
-  QuotePreview,
   QuotePreviewParams,
-  QuoteRef,
+  QuotePreviewResponse,
+  QuoteResponse,
+  RequestParams,
+  RequestResponse,
 } from '../src'
 
 const baseURL = 'https://example.com'
-const api = Seedpay(baseURL)
+const api = SeedpayAPI(baseURL)
 
-const params: CreateIntentParams = {
-  intent: {
-    recipient: '0x1111111111111111111111111111111111111111',
-    asset: 'arbitrum.usdc',
-    amount: '10000000',
-  },
-} as const
+const params: RequestParams = {
+  recipient: '0x1111111111111111111111111111111111111111',
+  asset: 'arbitrum.usdc',
+  amount: '10000000',
+}
 
-const intent: Intent = createIntent(params.intent)
-
-const intentInfo: IntentInfo = { intent, transactions: [], success: false }
+const request = createRequest(params)
+const requestResponse: RequestResponse = {
+  request,
+  transactions: [],
+  settled: false,
+}
 
 const quotePreviewParams: QuotePreviewParams = {
-  originAsset: 'ethereum.eth',
-  destinationAsset: 'ethereum.eth',
+  asset: 'ethereum.eth',
+  method: 'ethereum.eth',
   amount: '10000',
 }
 
-const quotePreview: QuotePreview = {
-  provider: 'near',
-  amount: '10000000',
-  estimatedTime: 30,
+const quotePreview: QuotePreviewResponse = {
+  preview: { amount: '10000000', estimatedTime: 30 },
 }
 
 const quoteParams: QuoteParams = {
-  intent,
-  originAsset: 'arbitrum.usdc',
+  request,
+  method: 'arbitrum.usdc',
   refundRecipient: '0x2222222222222222222222222222222222222222',
-} as const
+}
 
-const quoteRef: QuoteRef = {
-  ref: 'ref',
-} as const
+const quote: QuoteResponse = {
+  quote: {
+    ref: 'ref',
+    request,
+    method: 'arbitrum.usdc',
+    amount: '10000000',
+    payment: {
+      amount: '10000000',
+      details: params.recipient,
+      meta: null,
+    },
+    refund: {
+      recipient: quoteParams.refundRecipient,
+      amount: '0',
+      reason: null,
+    },
+    status: QuoteStatus.waiting,
+    expiresAt: '2026-11-08T15:25:00.000Z',
+    deadlineAt: '2026-11-08T15:25:00.000Z',
+    createdAt: '2026-11-08T15:25:00.000Z',
+    updatedAt: '2026-11-08T15:25:00.000Z',
+  },
+}
 
-const quote: Quote = {
-  ...quoteParams,
-  provider: 'near',
-  refundAmount: null,
-  originAmount: '10000000',
-  originReferences: [],
-  depositDetails: params.intent.recipient,
-  depositedAmount: '2000',
-  createdAt: '2026-11-08T15:25:00.000Z',
-  deadlineAt: '2026-11-08T15:25:00.000Z',
-  expiresAt: '2026-11-08T15:25:00.000Z',
-  updatedAt: '2026-11-08T15:25:00.000Z',
-  signature: 'signature',
-  status: QuoteStatus.waiting,
-} as const
-
-const prices: AssetInfo[] = [{ asset: 'arbitrum.usdc', usd: 1 }] as const
+const assets: AssetsResponse = {
+  assets: [
+    {
+      asset: 'arbitrum.usdc',
+      meta: {
+        network: 'arbitrum',
+        name: 'USD Coin',
+        symbol: 'USDC',
+        decimals: 6,
+        ref: '0xaf88d065e77c8cC2239327C5EDb3A432268e5831',
+      },
+      prices: [{ currency: 'USD', price: 1 }],
+    },
+  ],
+}
 
 beforeAll(() => fetchMock.mockGlobal())
 afterAll(() => fetchMock.unmockGlobal())
@@ -86,82 +100,80 @@ afterEach(() => {
   fetchMock.clearHistory()
 })
 
-describe('Api', () => {
+describe('API', () => {
   test('Get assets', async () => {
-    fetchMock.get(`${baseURL}/v1/assets`, { data: prices })
+    fetchMock.get(`${baseURL}/v1/assets`, assets)
 
-    expect(await api.getAssets()).toEqual(prices)
+    expect(await api.getAssets()).toEqual(assets)
   })
 
-  test('Create intent', async () => {
-    fetchMock.post(`${baseURL}/v1/intents`, { data: intentInfo })
+  test('Create request', async () => {
+    fetchMock.post(`${baseURL}/v1/requests`, requestResponse)
 
-    expect(await api.createIntent(params)).toEqual(intentInfo)
+    expect(await api.createRequest(params)).toEqual(requestResponse)
   })
 
-  test('Get intent', async () => {
-    fetchMock.get(`${baseURL}/v1/intents/ref`, { data: intentInfo })
+  test('Get request', async () => {
+    fetchMock.get(`${baseURL}/v1/requests/${request.id}`, requestResponse)
 
-    expect(await api.getIntent('ref')).toEqual(intentInfo)
+    expect(await api.getRequest(request.id)).toEqual(requestResponse)
   })
 
-  test('Get not found intent', async () => {
-    fetchMock.get(`${baseURL}/v1/intents/ref`, {
-      body: { data: null },
+  test('Get not found request', async () => {
+    fetchMock.get(`${baseURL}/v1/requests/missing`, {
+      body: null,
       status: 404,
     })
 
-    expect(await api.getIntent('ref')).toEqual(null)
+    expect(await api.getRequest('missing')).toBe(null)
   })
 
-  test('Get intent throws on error', async () => {
-    fetchMock.get(`${baseURL}/v1/intents/ref`, { status: 502 })
+  test('Get request throws on error', async () => {
+    fetchMock.get(`${baseURL}/v1/requests/error`, { status: 502 })
 
-    expect(api.getIntent('ref')).rejects.toThrow()
+    expect(api.getRequest('error')).rejects.toThrow()
   })
 
   test('Preview quote', async () => {
-    fetchMock.get(`begin:${baseURL}/v1/quotes/preview`, { data: quotePreview })
+    fetchMock.get(`begin:${baseURL}/v1/quotes/preview`, quotePreview)
 
     expect(await api.previewQuote(quotePreviewParams)).toEqual(quotePreview)
   })
 
   test('Create quote', async () => {
-    fetchMock.post(`${baseURL}/v1/quotes`, { data: quoteRef })
+    fetchMock.post(`${baseURL}/v1/quotes`, quote)
 
-    expect(await api.createQuote(quoteParams)).toEqual(quoteRef)
+    expect(await api.createQuote(quoteParams)).toEqual(quote)
   })
 
   test('Get quote', async () => {
-    fetchMock.get(`${baseURL}/v1/quotes/ref`, { data: quote })
+    fetchMock.get(`${baseURL}/v1/quotes/ref`, quote)
 
     expect(await api.getQuote('ref')).toEqual(quote)
   })
 
   test('Get not found quote', async () => {
-    fetchMock.get(`${baseURL}/v1/quotes/ref`, {
-      body: { data: null },
+    fetchMock.get(`${baseURL}/v1/quotes/missing`, {
+      body: null,
       status: 404,
     })
 
-    expect(await api.getQuote('ref')).toEqual(null)
+    expect(await api.getQuote('missing')).toBe(null)
   })
 
   test('Get quote throws on error', async () => {
-    fetchMock.get(`${baseURL}/v1/quotes/ref`, { status: 502 })
+    fetchMock.get(`${baseURL}/v1/quotes/error`, { status: 502 })
 
-    expect(api.getQuote('ref')).rejects.toThrow()
+    expect(api.getQuote('error')).rejects.toThrow()
   })
 
-  test('Validate intent params', () => {
-    const call = () =>
-      api.createIntent({ intent: { ...params.intent, amount: 'invalid' } })
+  test('Validate request params', () => {
+    const call = () => api.createRequest({ ...params, amount: 'invalid' })
 
     expect(call).toThrow(ErrorCode.INVALID_AMOUNT)
   })
 
   test('Validate quote preview params', () => {
-    const invalid = { ...intent, amount: '90' }
     const call = () =>
       api.previewQuote({ ...quotePreviewParams, amount: '-1000' })
 
@@ -170,8 +182,16 @@ describe('Api', () => {
 
   test('Validate quote params', () => {
     const call = () =>
-      api.createQuote({ ...quoteParams, originAsset: 'invalid' as Asset })
+      api.createQuote({ ...quoteParams, method: 'invalid.asset' as never })
 
     expect(call).toThrow(ErrorCode.INVALID_ASSET)
+  })
+
+  test('Validate request integrity in quote params', () => {
+    const invalidRequest = { ...request, amount: '1' }
+    const call = () =>
+      api.createQuote({ ...quoteParams, request: invalidRequest })
+
+    expect(call).toThrow(ErrorCode.INVALID_REQUEST)
   })
 })

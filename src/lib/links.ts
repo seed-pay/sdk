@@ -1,19 +1,20 @@
-import { SEEDPAY_URL } from './constants'
+import { SEEDPAY_URL } from '../constants'
 
-import { extraSchema, type Extra, type Intent } from './types'
+import type { Extra, Request } from '../requests'
+import { extraSchema } from '../requests'
 
 import * as v from 'valibot'
 
 const PAY_URL = `${SEEDPAY_URL}/pay`
 
 export type LinkParams = {
-  intent: Intent
+  request: Request
   extra?: Extra | null
   url?: string | null
 }
 
 export const toLink = ({
-  intent,
+  request,
   extra = null,
   url = PAY_URL,
 }: LinkParams): string => {
@@ -22,7 +23,7 @@ export const toLink = ({
   const base = url === null ? null : new URL(url, SEEDPAY_URL)
 
   const params = new URLSearchParams(
-    Object.entries({ ...intent, ...validatedExtra }).filter(
+    Object.entries({ ...request, ...validatedExtra }).filter(
       (entry): entry is [string, string] => entry[1] != null && entry[1] !== ''
     )
   )

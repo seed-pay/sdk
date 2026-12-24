@@ -58,28 +58,6 @@ export const Asset = {
   'tron.usdt': 'tron.usdt',
 } as const satisfies { [K in `${Network}.${string}`]?: K }
 
-export const QuoteStatus = {
-  waiting: 'waiting',
-  partial: 'partial',
-  processing: 'processing',
-  success: 'success',
-  expired: 'expired',
-  underpaid: 'underpaid',
-  refunding: 'refunding',
-  refunded: 'refunded',
-  failed: 'failed',
-} as const
-
-export const TransactionStatus = {
-  unknown: 'unknown',
-  success: 'success',
-  refunded: 'refunded',
-  failed: 'failed',
-} as const
-
-export type Asset = (typeof Asset)[keyof typeof Asset]
 export type Provider = (typeof Provider)[keyof typeof Provider]
 export type Network = (typeof Network)[keyof typeof Network]
-export type QuoteStatus = (typeof QuoteStatus)[keyof typeof QuoteStatus]
-export type TransactionStatus =
-  (typeof TransactionStatus)[keyof typeof TransactionStatus]
+export type Asset = (typeof Asset)[keyof typeof Asset]
