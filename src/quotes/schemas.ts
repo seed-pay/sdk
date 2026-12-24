@@ -71,7 +71,6 @@ export const quoteSchema = v.object({
   expiresAt: timestampSchema,
   deadlineAt: timestampSchema,
   createdAt: timestampSchema,
-  updatedAt: timestampSchema,
 })
 
 export const quotePreviewResponseSchema = v.object({

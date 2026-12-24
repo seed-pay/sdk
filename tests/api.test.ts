@@ -72,7 +72,6 @@ const quote: QuoteResponse = {
     expiresAt: '2026-11-08T15:25:00.000Z',
     deadlineAt: '2026-11-08T15:25:00.000Z',
     createdAt: '2026-11-08T15:25:00.000Z',
-    updatedAt: '2026-11-08T15:25:00.000Z',
   },
 }
 
